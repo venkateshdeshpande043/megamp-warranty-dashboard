@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megamp | Battery Warranty Claims Dashboard</title>
+  <meta name="description" content="Megamp service operations dashboard for battery warranty claims." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ===== Sidebar navigation ===== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">MEGAMP</span>
+          <span class="brand__sub">Service Console</span>
+        </span>
+      </div>
+
+      <nav class="nav">
+        <p class="nav__label">Workspace</p>
+        <button type="button" class="nav__item is-active" data-section="Dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav__item" data-section="Claims">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2Zm2 5h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Claims</span>
+        </button>
+        <button type="button" class="nav__item" data-section="Serial registry">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Serial Registry</span>
+        </button>
+        <button type="button" class="nav__item" data-section="Inspections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Inspections</span>
+        </button>
+        <button type="button" class="nav__item" data-section="Reports">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m7 10V5m7 14v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Reports</span>
+        </button>
+
+        <p class="nav__label nav__label--spaced">Account</p>
+        <button type="button" class="nav__item" data-section="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4v2m0 12v2M4 12h2m12 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="user">
+          <span class="user__avatar" aria-hidden="true">AR</span>
+          <span class="user__meta">
+            <span class="user__name">Ananya Rao</span>
+            <span class="user__role">Service Admin</span>
+          </span>
+        </div>
+        <p class="sidebar__note">Demo workspace · v1.0</p>
+      </div>
+    </aside>
+
+    <!-- Overlay for the mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== Main column ===== -->
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-button menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <span>Operations</span>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span class="breadcrumb__current">Warranty Claims</span>
+        </nav>
+
+        <div class="topbar__right">
+          <span class="topbar__tag">FY 2026–27</span>
+          <button type="button" class="icon-button" aria-label="Notifications (demo)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0v4l2 3H4l2-3V9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="dot" aria-hidden="true"></span>
+          </button>
+          <span class="avatar" aria-hidden="true">AR</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Service operations</p>
+            <h1>Warranty Claims</h1>
+            <p class="page-head__sub">Track battery warranty claims from intake to settlement.</p>
+          </div>
+          <span class="pill pill--orange">
+            <span class="pill__dot" aria-hidden="true"></span>
+            Demo data
+          </span>
+        </div>
+
+        <!-- ===== Summary cards ===== -->
+        <section class="summary" aria-label="Claims summary">
+          <article class="stat-card stat-card--total">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total Claims</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v4H4V6Zm0 7h16v5H4v-5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+            </div>
+            <p class="stat-card__value" id="countTotal">0</p>
+            <p class="stat-card__hint">All registered claims</p>
+          </article>
+
+          <article class="stat-card stat-card--new">
+            <div class="stat-card__top">
+              <span class="stat-card__label">New</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <p class="stat-card__value" id="countNew">0</p>
+            <p class="stat-card__hint">Awaiting inspection</p>
+          </article>
+
+          <article class="stat-card stat-card--inspection">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Inspection</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <p class="stat-card__value" id="countInspection">0</p>
+            <p class="stat-card__hint">Under technician review</p>
+          </article>
+
+          <article class="stat-card stat-card--approved">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Approved</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <p class="stat-card__value" id="countApproved">0</p>
+            <p class="stat-card__hint">Settlement in progress</p>
+          </article>
+
+          <article class="stat-card stat-card--rejected">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Rejected</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <p class="stat-card__value" id="countRejected">0</p>
+            <p class="stat-card__hint">Closed without settlement</p>
+          </article>
+        </section>
+
+        <!-- ===== Claims table ===== -->
+        <section class="panel" aria-label="Claims list">
+          <div class="panel__head">
+            <div>
+              <h2>All Claims</h2>
+              <p class="panel__sub">Search by claim number or serial number, then add a status change.</p>
+            </div>
+            <span class="result-count" id="resultCount">Showing 0 of 0 claims</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="search">
+              <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <label class="visually-hidden" for="searchInput">Search by claim number or serial number</label>
+              <input id="searchInput" type="search" placeholder="Search claim no. or serial no." autocomplete="off" />
+              <button type="button" class="search__clear" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="select">
+              <label class="visually-hidden" for="statusFilter">Filter by status</label>
+              <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="New">New</option>
+                <option value="Inspection">Inspection</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <svg class="select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Claim Number</th>
+                  <th scope="col">Serial Number</th>
+                  <th scope="col">Battery Model</th>
+                  <th scope="col">City</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="th-actions">Action</th>
+                </tr>
+              </thead>
+              <tbody id="claimsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-state__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16.2 16.2 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>No claims match your filters</h3>
+            <p>Try a different claim number, serial number or status.</p>
+            <button type="button" class="btn btn--ghost" id="clearFilters">Clear filters</button>
+          </div>
+
+          <div class="panel__foot">
+            <p><span class="panel__dot" aria-hidden="true"></span>New claims move to inspection. Inspection claims can be approved or rejected.</p>
+            <p class="panel__foot-meta">Megamp Energy · Demo dataset</p>
+          </div>
+        </section>
+
+        <footer class="page-foot">
+          <p>&copy; 2026 Megamp Energy Pvt. Ltd. · Warranty service console</p>
+          <p>Static demo. Changes are not saved after a page reload.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Success / error message -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">This dashboard needs JavaScript. Turn it on and reload the page.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

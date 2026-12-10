@@ -1,0 +1,76 @@
+MEGAMP BATTERY WARRANTY CLAIMS DASHBOARD
+Development notes
+================================================================
+
+FILES
+- index.html  : page structure, summary cards, table, filters, toast
+- style.css   : design tokens, layout, components, responsive rules
+- script.js   : demo data, counting, filtering, rendering, status updates
+- proposal.pdf: one-page backend architecture proposal
+- README.md   : how to run and how the project works
+
+
+1. WHAT I WOULD IMPROVE WITH MORE DEVELOPMENT TIME
+----------------------------------------------------------------
+- Persist changes. A status change is lost on reload because there is
+  no backend. Next step: localStorage, then the REST API in proposal.pdf.
+- Claim detail view. A side panel with customer details, inspection notes,
+  photos and the full status history.
+- Status history in the UI. The data model should show who changed what
+  and when. The backend proposal includes a claim_status_history table.
+- Undo. A short "Undo" action in the toast would make corrections safer
+  than a reload.
+- Sorting and pagination. The table has no column sort or page size yet.
+  It is fine for 15 rows, not for 5,000.
+- Server-side search and filter. The browser should send query parameters
+  once the dataset is larger than one page.
+- Export. CSV or PDF export of the filtered claims for finance.
+- Role-based UI. Admin, manager, technician and auditor should see
+  different actions. The backend proposal defines these roles.
+- Better accessibility. A focus trap in the mobile sidebar, a visible
+  live region for the result count, and a full keyboard test pass.
+- Automated tests. The browser test below was written for this delivery.
+  A permanent project would use Playwright or Jest plus a few unit tests
+  for the transition rules.
+- Real data handling. Serial number format validation, warranty period
+  check and duplicate claim detection.
+
+
+2. AI TOOLS USED DURING DEVELOPMENT
+----------------------------------------------------------------
+- Freebuff (AI coding agent) was used to:
+  * scaffold the HTML, CSS and JavaScript files,
+  * draft the backend proposal content and this notes file,
+  * review the code for naming, comments and edge cases.
+- All generated code was read and adjusted by hand. No library was added.
+- Testing was done in headless Chrome against the real page, not by trust.
+
+
+3. TESTING PERFORMED
+----------------------------------------------------------------
+Tested in Chrome (headless) with an automated script that drives the real
+index.html (40 checks, all passing):
+- 15 rows render with all seven columns.
+- Summary shows Total 15, New 5, Inspection 4, Approved 4, Rejected 2.
+- Search by claim number ("1046") returns one row.
+- Search by serial number, in lower case, returns the matching rows.
+- A search with no match shows the empty state and hides the table.
+- Status filter returns the correct rows for each status.
+- New -> Inspection works; counts update immediately.
+- Inspection -> Approved and Inspection -> Rejected work.
+- Approved and Rejected rows show "Closed" and no action buttons.
+- A blocked transition (Approved -> New) is refused and shows an error.
+- Success toast appears after a valid change.
+- Mobile sidebar opens with the menu button and closes with Escape.
+- Search clear button appears and resets the list.
+- Screenshots checked at 1440px, 820px and 390px widths.
+- proposal.pdf is one A4 page.
+
+
+4. KNOWN LIMITATIONS
+----------------------------------------------------------------
+- Data resets on every page load.
+- Sidebar links other than Dashboard are placeholders.
+- The notification icon is decorative.
+- No backend, no login, no file upload. proposal.pdf describes them.
+- Date input is ISO in the data and formatted for display only.
